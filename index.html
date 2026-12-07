@@ -276,6 +276,14 @@ body.th-vert .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 body.th-vert .t-po{grid-column:span 2}
 body.th-vert .tile:hover{filter:brightness(1.12)}
 }
+/* Bouton Aide sociale mis en valeur */
+.socbig{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:16px 14px;border-radius:18px;background:linear-gradient(135deg,#12804a,#0b4d2b);color:#fff;text-decoration:none;border:3px solid #f5b700;box-shadow:0 6px 18px #0b6b3a55}
+.socbig svg{width:44px;height:44px;padding:9px;box-sizing:border-box;border-radius:50%;background:#fff;fill:#c81d34;flex:none}
+.socbig span{display:flex;flex-direction:column;flex:1;min-width:0}
+.socbig b{font-size:1.25rem}
+.socbig small{font-size:.86rem;color:#e3f4e9}
+.socbig em{font-style:normal;font-weight:800;background:#f5b700;color:#1b1300;border-radius:12px;padding:10px 12px;flex:none}
+.socbig:focus-visible{outline:3px solid #0b6b3a;outline-offset:3px}
 body .pill.wa{background:#1fa855!important;border-color:#1fa855!important;color:#fff!important}
 /* choix du style */
 .sign{display:flex;gap:12px;align-items:center;margin:20px 0 6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.sign svg{width:56px;height:56px;flex:none}.sign div{display:flex;flex-direction:column;gap:1px}.sign span{font-size:.82rem;color:var(--mut)}.sign b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}.sign a{color:var(--g);font-weight:700;text-decoration:none}
@@ -444,8 +452,9 @@ return `<section class="home-hero"><div class="home-h"><p>${hi}</p><h2>${t("tag"
 <div id="homeext" ${S.txt?'hidden':''}>
 <div class="urg" role="group" aria-label="${t("urgent")}">${[["1515","samu","samu1"],["18","fire",""],["17","police",""],["112","single",""]].map(([n,k,c])=>`<a class="${c}" href="tel:${n}"><b>${n}</b><span>${t(k)}</span></a>`).join("")}</div>
 <button class="aidlink" data-sub2="aid">${t("aid")}</button>
+${socBig()}
 <section class="duty"><h2>${t("gweek")}</h2>${gardeOk()?`<p class="when">${t("week")} <bdi dir="ltr">${fmt(GARDE.from)} – ${fmt((changeDay()||GARDE).to)}</bdi></p>${changeDay()?`<p class="conf"><b>${t("change")}</b></p>`:""}${G.map(e=>`<div class="drow"><button class="dn" data-id="${E.indexOf(e)}"><span class="dz">${Z[e.z]}</span><b><bdi>${e.name}</bdi></b><span><bdi dir="ltr">${e.tel}</bdi></span></button><a class="call" href="tel:+221${e.tel.replace(/ /g,"")}">${t("call")}</a></div>`).join("")}<p class="conf">${confTxt()}</p>`:`<p class="when">${t("expired")}</p><a class="call drow" href="https://dimomed.com/pharmacie-de-garde-saint-louis/" target="_blank" rel="noopener">${t("check")}</a>`}</section>
-<section class="cats"><h2>${t("cats")}</h2><div class="tiles">${["ph","ho","cl","ca","la","de","po"].map(k=>`<button class="tile t-${k}" data-type="${k}" aria-pressed="${S.type===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${CI[k]}</svg><b>${t(k)}</b><small>${E.filter(e=>e.type===k).length} ${t("places")}</small></button>`).join("")}</div>${socLink()}</section>
+<section class="cats"><h2>${t("cats")}</h2><div class="tiles">${["ph","ho","cl","ca","la","de","po"].map(k=>`<button class="tile t-${k}" data-type="${k}" aria-pressed="${S.type===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${CI[k]}</svg><b>${t(k)}</b><small>${E.filter(e=>e.type===k).length} ${t("places")}</small></button>`).join("")}</div></section>
 </div><div id="nearbox">${nearHtml()}</div><div class="notice" style="margin-top:18px">${t("notice")}</div>${sign()}`}
 // carte géographique : projection en mètres
 const LAT0=16.05,LON0=-16.53,KX=111320*Math.cos(16.02*Math.PI/180),KY=110600;
@@ -488,6 +497,7 @@ function gardesView(){const k=Math.min(CAL.length-1,Math.max(0,S.gw??CUR)),off=k
 return (k===CUR?gardeBox():weekBox(CAL[k]))+`<div class="row"><button class="pill" data-gw="${k-1}"${dis(k===0)}>${t("prev")}</button><button class="pill" data-gw="${k+1}"${dis(k===CAL.length-1)}>${t("next")}</button></div>${k!==CUR?`<p class="row"><button class="pill" data-gw="${CUR}">${t("week")} ${fmt(CAL[CUR].from)}</button></p>`:""}<p class="mut">${t("calnote")}</p>`}
 const mi=(id,ic,label,href)=>href?`<a href="${href}" target="_blank" rel="noopener">${ico(ic)}${label}${ico("ch","ch")}</a>`:`<button data-sub="${id}">${ico(ic)}${label}${ico("ch","ch")}</button>`;
 const socLink=()=>`<div class="menu"><a href="social/">${ico("info")}${{fr:"Aide sociale : démarches et annuaire",wo:"Ndimbal : démarches ak annuaire (français)",en:"Social help (in French)",ar:"المساعدة الاجتماعية (بالفرنسية)"}[S.lang]||"Aide sociale"}${ico("ch","ch")}</a></div>`;
+const socBig=()=>{const x={fr:["Aide sociale","Démarches et annuaire social à Saint-Louis","Ouvrir"],wo:["Ndimbal (Aide sociale)","Démarches ak annuaire (français)","Ubbi"],en:["Social help","Procedures and directory (in French)","Open"],ar:["المساعدة الاجتماعية","الإجراءات والدليل (بالفرنسية)","افتح"]};const [a,b,c]=x[S.lang]||x.fr;return `<a class="socbig" href="social/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3.100 4.600 4.600 0 0 1 8 3.100c0 5.800-8 11-8 11z"/></svg><span><b>${a}</b><small>${b}</small></span><em>${c}</em></a>`};
 function moreView(){return `${socLink()}<div class="menu">${mi("list","list",t("list"))}${mi("fav","star",t("fav"))}${mi("cal","cal",t("cal"))}${mi("add","plus",t("add"))}</div>
 <div class="menu">${mi("settings","gear",t("settings"))}${mi("src","src",t("src"))}</div>
 <div class="menu">${mi("aid","info",t("aid"))}${mi("install","plus",t("install"))}${mi("news","news",t("whatsnew"))}${mi("about","info",t("about"))}</div>`}
