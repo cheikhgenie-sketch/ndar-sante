@@ -254,6 +254,28 @@ body.th-vert .t-la{background:linear-gradient(145deg,#047857,#065f46)}
 body.th-vert .t-de{background:linear-gradient(145deg,#33691e,#244b15)}
 body.th-vert .t-po{background:linear-gradient(145deg,#0f766e,#0b6b3a);grid-column:1/-1}
 body.th-vert .tile[aria-pressed=true]{outline:3px solid #7ddc9f;outline-offset:2px}
+/* Affichage ordinateur */
+@media(min-width:900px){
+body.th-vert main#app{max-width:1120px;padding-left:24px;padding-right:24px;padding-bottom:60px!important}
+body.th-vert .top{min-height:72px;box-sizing:border-box}
+body.th-vert #nav{top:10px!important;bottom:auto!important;left:50%;right:auto;transform:translateX(-50%);width:440px;z-index:7;background:transparent;border:0}
+body.th-vert #nav button{color:#d4f0df;padding:6px 2px;border-radius:12px}
+body.th-vert #nav button svg{width:22px;height:22px}
+body.th-vert #nav button[aria-current=page]{color:#0b6b3a;background:#fff}
+body.th-vert #nav button[aria-current=page]::before{display:none}
+body.th-vert .home-hero{margin:0;border-radius:24px;min-height:380px;padding:40px;background-position:center 55%}
+body.th-vert .home-hero .home-h h2{font-size:2.4rem}
+body.th-vert .home-hero .sfield{max-width:600px}
+body.th-vert .home-hero::before{border-radius:inherit}
+body.th-vert .duty::before{display:none}
+body.th-vert main#app>:not(.home-hero):not(#homeext):not(#nearbox):not(.notice):not(.sign){max-width:760px;margin-left:auto;margin-right:auto}
+body.th-vert .urg{gap:14px}
+body.th-vert .duty{margin:22px 0 0;border-radius:24px;padding:28px 24px 20px;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+body.th-vert .duty>h2,body.th-vert .duty>p{grid-column:1/-1}
+body.th-vert .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body.th-vert .t-po{grid-column:span 2}
+body.th-vert .tile:hover{filter:brightness(1.12)}
+}
 body .pill.wa{background:#1fa855!important;border-color:#1fa855!important;color:#fff!important}
 /* choix du style */
 .sign{display:flex;gap:12px;align-items:center;margin:20px 0 6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.sign svg{width:56px;height:56px;flex:none}.sign div{display:flex;flex-direction:column;gap:1px}.sign span{font-size:.82rem;color:var(--mut)}.sign b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}.sign a{color:var(--g);font-weight:700;text-decoration:none}
