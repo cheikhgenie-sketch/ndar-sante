@@ -306,7 +306,12 @@ body .pill.wa{background:#1fa855!important;border-color:#1fa855!important;color:
 @keyframes tk{to{transform:translateX(-100%)}}
 #nav{bottom:calc(24px + env(safe-area-inset-bottom))!important;padding-bottom:0!important}
 main#app{padding-bottom:136px!important}
-@media(prefers-reduced-motion:reduce){#tick span{animation:none;padding-left:0;display:block;text-align:center}}</style><style id="signsm">.sign{gap:9px!important;padding:8px 10px!important;margin:14px 0 4px!important}.sign svg{width:36px!important;height:36px!important}.sign span{font-size:.68rem!important}.sign b{font-size:.8rem!important}.sign a{font-size:.74rem!important}</style></head><body>
+@media(prefers-reduced-motion:reduce){#tick span{animation:none;padding-left:0;display:block;text-align:center}}</style><style id="signsm">.sign{gap:9px!important;padding:8px 10px!important;margin:14px 0 4px!important}.sign svg{width:36px!important;height:36px!important}.sign span{font-size:.68rem!important}.sign b{font-size:.8rem!important}.sign a{font-size:.74rem!important}</style><style id="actions">body.th-vert .garde .drow{color:#0b3d24}
+.samu{display:inline-flex;align-items:center;min-height:44px}
+.checks .dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.cw{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.cw .card{border:0!important;border-radius:0;margin:0;box-shadow:none}
+.cw .callbar{display:flex;justify-content:center;align-items:center;min-height:44px;margin:0 14px 14px;text-decoration:none}</style></head><body>
 <header class="top"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8e6c9"/><path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#2e7d32"/><path d="M8 52q8-6 16 0t16 0 16 0" stroke="#1565c0" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h1 id="title">Ndar Santé</h1><a class="samu" href="tel:1515" id="samu">SAMU 1515</a></header>
 <div id="splash" role="dialog" aria-label="Ndar Santé">
 <video class="sp-vid" src="img/ouverture.mp4" poster="img/ouverture.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
@@ -437,10 +442,12 @@ const kmTxt=e=>{const k=km(e);return k==null?"":`<bdi dir="ltr">${k<1?Math.round
 const sorted=list=>list.slice().sort((a,b)=>(isGarde(b)-isGarde(a))||((km(a)??99)-(km(b)??99))||a.name.localeCompare(b.name));
 function filtered(){const n=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 return sorted(E.filter(e=>(S.type==="all"||e.type===S.type)&&(!S.txt||n([e.name,e.q,Z[e.z],...e.sp].join(" ")).includes(n(S.txt)))))}
-function card(e){const v=S.votes[e.id];return `<button class="card" data-id="${E.indexOf(e)}"><h3><bdi>${e.name}</bdi></h3>
+const telHref=e=>"tel:+221"+e.tel.replace(/ /g,"");
+const gardeRow=e=>`<div class="drow"><button class="dn" data-id="${E.indexOf(e)}"><span class="dz">${Z[e.z]}</span><b><bdi>${e.name}</bdi></b><span><bdi dir="ltr">${e.tel||t("notel")}</bdi></span></button>${e.tel?`<a class="call" href="${telHref(e)}" aria-label="${t("call")} ${esc(e.name)}">${t("call")}</a>`:""}</div>`;
+function card(e){const v=S.votes[e.id];return `<div class="cw"><button class="card" data-id="${E.indexOf(e)}"><h3><bdi>${e.name}</bdi></h3>
 <div class="meta"><span>${t(e.type)}, <span class="z">${Z[e.z]}</span></span><span class="z">${kmTxt(e)}</span></div>
 <div class="tel"><bdi dir="ltr">${e.tel||t("notel")}</bdi>${e.q?`<br><span class="mut">${e.q}</span>`:""}</div>
-<div class="votes">${isGarde(e)?`<span class="badge">${ico("moon").replace('<svg','<svg width="14" height="14" fill="currentColor"')} ${t("garde")}</span>`:""}<span class="${v==="up"?"on":""}">${ico("up").replace('<svg','<svg width="20" height="20" fill="currentColor"')}</span><span class="${v==="down"?"on":""}">${ico("down").replace('<svg','<svg width="20" height="20" fill="currentColor"')}</span></div></button>`}
+<div class="votes">${isGarde(e)?`<span class="badge">${ico("moon").replace('<svg','<svg width="14" height="14" fill="currentColor"')} ${t("garde")}</span>`:""}${v?`<span class="on">${t("vote").split(" (")[0]} ${ico(v).replace('<svg','<svg width="20" height="20" fill="currentColor"')}</span>`:""}</div></button>${e.tel?`<a class="pill full callbar" href="${telHref(e)}" aria-label="${t("call")} ${esc(e.name)}">${t("call")}</a>`:""}</div>`}
 const zoneSel=()=>`<select id="zone" aria-label="${t("myzone")}"><option value="">${t("myzone")} : —</option>${Object.keys(QU).map(k=>`<option ${S.qu===k?"selected":""}>${k}</option>`).join("")}</select>`;
 const CI={ph:'<path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/>',ho:'<path d="M4 3h4v7h8V3h4v18h-4v-7H8v7H4z"/>',cl:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11zM7 11h3l1.5-3 2 5 1.5-2H17v1.6h-1.2l-2.3 3-2-5-.8 1.4H7z" fill-rule="evenodd"/>',la:'<path d="M9 2h6v2h-1v5.5l5.6 9.7A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.7-2.8L10 9.5V4H9zm3 11.5L8.4 20h7.2z"/>',po:'<path fill-rule="evenodd" d="M12 3 1.5 12H4v8h16v-8h2.5zM11 10h2v2.5h2.5v2H13V17h-2v-2.5H8.5v-2H11z"/>',de:'<path d="M7 2c2 0 3 1 5 1s3-1 5-1c3 0 4 2.5 4 5 0 3-1.5 4-2 7-.5 3.5-1 8-3 8-1.5 0-1.5-4-2-6-.3-1.2-1.2-1.2-1.5 0-.5 2-.5 6-2 6-2 0-2.5-4.5-3-8-.5-3-2-4-2-7 0-2.5 1-5 4-5z"/>',ca:'<path d="M12 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm-8 19c0-4.4 3.6-8 8-8s8 3.6 8 8zm7-5v2H9v2h2v2h2v-2h2v-2h-2v-2z"/>'};
 function nearHtml(){return `${S.type==="all"&&!S.txt?"":`<div class="sec" id="near"><h2>${t("near")}</h2>${S.type!=="all"?`<button class="link" data-type="all">${t("all")}</button>`:""}</div>
@@ -477,9 +484,9 @@ ${S.qu&&live?(()=>{const[x,y]=P(...QU[S.qu]);return `<circle cx="${x}" cy="${y}"
 ${items.filter(e=>e.lat!=null).map(e=>{const[x,y]=P(e.lat,e.lon),r=9*u;return `<g class="pin" data-id="${E.indexOf(e)}" tabindex="0" role="button" aria-label="${esc(e.name)}"><path d="M${x} ${y}c${-r*.55} ${-r*.8} ${-r} ${-r*1.1} ${-r} ${-r*1.75}a${r} ${r} 0 0 1 ${2*r} 0c0 ${r*.65} ${-r*.45} ${r*.95} ${-r} ${r*1.75}z" fill="${COL[e.type]}" stroke="${isGarde(e)?"#ffc107":"#fff"}" stroke-width="${(isGarde(e)?3:1.5)*u}" ${e.ap?`stroke-dasharray="${3*u} ${2*u}" fill-opacity=".75"`:""}/><circle cx="${x}" cy="${y-r*1.75}" r="${r*.38}" fill="#fff"/></g>`}).join("")}
 <text x="${vb[0]+vb[2]-4*u}" y="${vb[1]+vb[3]-5*u}" font-size="${8*u}" text-anchor="end" fill="#333">© OpenStreetMap</text></svg>`}
 function mapView(){const items=E.filter(e=>S.chk[e.type]&&(!S.chk.only||isGarde(e))),off=items.filter(e=>e.lat==null);
-return `<div class="panel"><h3>${t("choice")}</h3><div class="checks">${["ph","ho","cl","ca","la","de","po","only"].map(k=>`<label><input type="checkbox" data-chk="${k}" ${S.chk[k]?"checked":""}>${k==="only"?t("only"):t(k)}</label>`).join("")}</div></div>
+return `<div class="panel"><h3>${t("choice")}</h3><div class="checks">${["ph","ho","cl","ca","la","de","po","only"].map(k=>`<label><input type="checkbox" data-chk="${k}" ${S.chk[k]?"checked":""}>${k==="only"?"":`<i class="dot" style="background:${COL[k]}" aria-hidden="true"></i>`}${k==="only"?t("only"):t(k)}</label>`).join("")}</div></div>
 <div class="map"><div id="mapbox">${mapSvg(items,MV.c,MV.w,1)}</div><div class="zoom"><button id="zin" aria-label="Zoom +">+</button><button id="zout" aria-label="Zoom −">−</button><button id="zre" aria-label="Recentrer">◎</button></div></div>
-<div class="legend">${["ph","ho","cl","ca","la","de","po"].map(k=>`<span><i style="background:${COL[k]}"></i>${t(k)}</span>`).join("")}<span><i style="background:#fff;border:3px solid #ffc107"></i>${t("garde")}</span>${S.qu?`<span><i style="background:#1565c0"></i>${S.qu}</span>`:""}</div>
+<div class="legend"><span><i style="background:#fff;border:3px solid #ffc107"></i>${t("garde")}</span>${S.qu?`<span><i style="background:#1565c0"></i>${S.qu}</span>`:""}</div>
 <p class="mut">${t("mapnote")}</p>${off.length?`<h2>${t("nopos")}</h2>`+off.map(card).join(""):""}`}
 function bindMap(){const box=$("#mapbox");if(!box)return;const redraw=()=>{const items=E.filter(e=>S.chk[e.type]&&(!S.chk.only||isGarde(e)));box.innerHTML=mapSvg(items,MV.c,MV.w,1);box.querySelectorAll("[data-id]").forEach(b=>{b.onclick=()=>{if(!moved)openId(b.dataset.id)};b.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openId(b.dataset.id)}}})};
 const zoom=f=>{MV.w=Math.min(12000,Math.max(500,MV.w*f));redraw()};
@@ -490,9 +497,9 @@ box.onpointerup=box.onpointerleave=()=>{st=null;setTimeout(()=>moved=false,0)};
 box.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.8:1.25)};redraw()}
 function gardeBox(){if(!gardeOk())return `<section class="garde"><strong>${t("expired")}</strong><p><a class="pill" href="https://dimomed.com/pharmacie-de-garde-saint-louis/" target="_blank" rel="noopener">${t("check")}</a></p></section>`;
 if(changeDay())return `<section class="garde"><p><b>${t("change")}</b></p></section>`+weekBox(CAL[CUR],"endg")+weekBox(changeDay(),"startg");
-return `<section class="garde"><small>${t("week")} <bdi dir="ltr">${fmt(GARDE.from)} → ${fmt(GARDE.to)}</bdi></small><p>${confTxt()}</p>${sorted(E.filter(isGarde)).map(e=>`<button class="g" data-id="${E.indexOf(e)}"><span>${Z[e.z]}</span><strong><bdi>${e.name}</bdi></strong><br><bdi dir="ltr">${e.tel}</bdi> ›</button>`).join("")}</section>`}
+return `<section class="garde"><small>${t("week")} <bdi dir="ltr">${fmt(GARDE.from)} → ${fmt(GARDE.to)}</bdi></small><p>${confTxt()}</p>${sorted(E.filter(isGarde)).map(gardeRow).join("")}</section>`}
 const CUR=Math.max(0,CAL.findIndex(w=>w.from===GARDE.from));
-function weekBox(w,lab){return `<section class="garde">${lab?`<strong>${t(lab)}</strong><br>`:""}<small>${t("week")} <bdi dir="ltr">${fmt(w.from)} → ${fmt(w.to)}</bdi></small><p>${t("auto").replace("{src}",GARDE.src).replace("{d}",fmt(GARDE.releve))}</p>${w.ids.map(id=>E.find(e=>e.id===id)).filter(Boolean).map(e=>`<button class="g" data-id="${E.indexOf(e)}"><span>${Z[e.z]}</span><strong><bdi>${e.name}</bdi></strong><br><bdi dir="ltr">${e.tel||t("notel")}</bdi> ›</button>`).join("")}</section>`}
+function weekBox(w,lab){return `<section class="garde">${lab?`<strong>${t(lab)}</strong><br>`:""}<small>${t("week")} <bdi dir="ltr">${fmt(w.from)} → ${fmt(w.to)}</bdi></small><p>${t("auto").replace("{src}",GARDE.src).replace("{d}",fmt(GARDE.releve))}</p>${w.ids.map(id=>E.find(e=>e.id===id)).filter(Boolean).map(gardeRow).join("")}</section>`}
 function gardesView(){const k=Math.min(CAL.length-1,Math.max(0,S.gw??CUR)),off=k-CUR;const dis=b=>b?' disabled style="opacity:.4"':"";
 return (k===CUR?gardeBox():weekBox(CAL[k]))+`<div class="row"><button class="pill" data-gw="${k-1}"${dis(k===0)}>${t("prev")}</button><button class="pill" data-gw="${k+1}"${dis(k===CAL.length-1)}>${t("next")}</button></div>${k!==CUR?`<p class="row"><button class="pill" data-gw="${CUR}">${t("week")} ${fmt(CAL[CUR].from)}</button></p>`:""}<p class="mut">${t("calnote")}</p>`}
 const mi=(id,ic,label,href)=>href?`<a href="${href}" target="_blank" rel="noopener">${ico(ic)}${label}${ico("ch","ch")}</a>`:`<button data-sub="${id}">${ico(ic)}${label}${ico("ch","ch")}</button>`;
@@ -521,7 +528,7 @@ return backBtn+`<div class="card"><h3><bdi>${e.name}</bdi></h3><div class="meta"
 <dl><dt>${t("addr")}</dt><dd>${where(e)}</dd><dt>${t("tel")}</dt><dd><bdi dir="ltr">${e.tel||t("notel")}</bdi></dd>${km(e)!=null?`<dt>${t("dist")}</dt><dd>${kmTxt(e)} (${S.qu})</dd>`:""}${e.alt.length?`<dt>${t("alt")}</dt><dd><bdi dir="ltr">${e.alt.join(" / ")}</bdi></dd>`:""}${e.n25?`<dt>${t("tel")}</dt><dd class="mut">${t("n25")}</dd>`:""}${e.ap?`<dt>${t("addr")}</dt><dd class="mut">${t("apx")}</dd>`:""}<dt>${t("hours")}</dt><dd>${e.h||t("unknown")}</dd>${e.sp.length?`<dt>${t("specs")}</dt><dd>${e.sp.join(", ")}</dd>`:""}</dl></div>
 <div class="card"><p class="mut" style="margin-top:0">${t("vote")}</p><div class="row"><button class="pill ${v==="up"?"full":""}" data-vote="up" aria-pressed="${v==="up"}" aria-label="👍">${ico("up").replace('<svg','<svg width="24" height="24" fill="currentColor"')}</button><button class="pill ${v==="down"?"full":""}" data-vote="down" aria-pressed="${v==="down"}" aria-label="👎">${ico("down").replace('<svg','<svg width="24" height="24" fill="currentColor"')}</button></div>
 <button class="pill" id="fav" style="width:100%">${fav?"♥ "+t("remfav"):"♡ "+t("addfav")}</button></div>`}
-function newsModal(){return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="nt"><div><h2 id="nt">${t("whatsnew")}</h2><ul>${t("news").map(x=>`<li>${x}</li>`).join("")}</ul><p class="mut">${t("notice")}</p><div class="row"><button class="pill" id="never">${t("never")}</button><button class="pill full" id="okm">${t("ok")}</button></div></div></div>`}
+function newsModal(){return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="nt"><div><h2 id="nt">${t("whatsnew")}</h2><ul>${t("news").map(x=>`<li>${x}</li>`).join("")}</ul><p class="mut">${t("notice")}</p><div class="row"><button class="pill full" id="okm">${t("ok")}</button></div></div></div>`}
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 function render(){document.body.className="th-"+(["vert","fleuve","pirogue","nuit"].includes(S.theme)?S.theme:"vert");document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
 $("#samu").textContent="SAMU 1515";
@@ -537,7 +544,7 @@ function bind(){$$("[data-theme]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.t
 $$("[data-gw]").forEach(b=>b.onclick=()=>{if(b.disabled)return;S.gw=+b.dataset.gw;render()});
 $$("[data-view]").forEach(b=>b.onclick=()=>go(()=>{S.view=b.dataset.view;S.gw=undefined;S.sub=null;S.id=null}));
 $$("[data-sub2]").forEach(b=>b.onclick=()=>go(()=>{S.sub=b.dataset.sub2;S.msg=""}));
-$$("[data-sub]").forEach(b=>b.onclick=()=>go(()=>{if(b.dataset.sub==="news"){showNews(true);return}S.sub=b.dataset.sub;S.msg=""}));
+$$("[data-sub]").forEach(b=>b.onclick=()=>go(()=>{if(b.dataset.sub==="news"){showNews();return}S.sub=b.dataset.sub;S.msg=""}));
 $$("[data-type]").forEach(b=>b.onclick=()=>{S.type=b.dataset.type;if(b.classList.contains("tile"))S.txt="";render();const n=$("#near");if(n&&b.classList.contains("tile"))n.scrollIntoView({behavior:"smooth"})});
 $$("[data-chk]").forEach(c=>c.onchange=()=>{S.chk[c.dataset.chk]=c.checked?1:0;render()});
 $$("[data-vote]").forEach(b=>b.onclick=()=>{const k=E[S.id].id,v=b.dataset.vote;S.votes[k]=S.votes[k]===v?undefined:v;store.set("votes",S.votes);render()});
@@ -552,14 +559,14 @@ on("#copy","onclick",async()=>{try{await navigator.clipboard.writeText(E[S.id].t
 on("#addf","onsubmit",ev=>{ev.preventDefault();const f={n:$("#fn").value.trim(),t:$("#ft").value,q:$("#fq").value.trim(),p:$("#fp").value.trim()};
 if(!f.n||!f.p){S.form=f;S.msg=t("fill");render();return}f.msg=`Ndar Santé — ${t("add")}\n${t("name")} : ${f.n}\n${t("type")} : ${t(f.t)}\n${t("quart")} : ${f.q||"—"}\n${t("tel")} : ${f.p}`;S.form=f;S.msg="";render()});
 on("#copymsg","onclick",async()=>{try{await navigator.clipboard.writeText(S.form.msg);S.msg=t("msgcopied")}catch{S.msg=t("nocopy")}render()})}
-function showNews(force){if(!force&&store.get("news2",false))return;$("#modal").innerHTML=newsModal();$("#okm").focus();
-$("#okm").onclick=()=>{$("#modal").innerHTML=""};$("#never").onclick=()=>{store.set("news2",true);$("#modal").innerHTML=""}}
+function showNews(){$("#modal").innerHTML=newsModal();$("#okm").focus();
+$("#okm").onclick=()=>{$("#modal").innerHTML=""}}
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!/claude/.test(location.hostname)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 const offl=()=>{const b=$("#offline");if(!b)return;b.hidden=navigator.onLine;b.textContent=({fr:"Hors connexion : vous voyez la dernière version enregistrée. Les numéros d'urgence fonctionnent toujours.",en:"Offline: showing the last saved version. Emergency numbers still work.",wo:"Amul connexion : yii ngay gis ñoo mujj a denc. Nimero urgence yi dañuy dox.",ar:"دون اتصال: تُعرض آخر نسخة محفوظة. أرقام الطوارئ تعمل دائماً."})[S.lang]||""};
 addEventListener("online",offl);addEventListener("offline",offl);
 render();offl();
 (function(){const sp=$("#splash"),tags={fr:"Vos soins à Saint-Louis, jour et nuit",en:"Your care in Saint-Louis, day and night",wo:"Sa fajkat ci Ndar, bëccëg ak guddi",ar:"رعايتك في سان لوي، ليلاً ونهاراً"},sk={fr:"Entrer",en:"Enter",wo:"Dugg",ar:"دخول"};
 $("#spwel").textContent=({fr:"Bienvenue à",en:"Welcome to",wo:"Dalal ak jàmm ci",ar:"مرحباً بكم في"})[S.lang]||"Bienvenue à";$("#sptag").textContent=tags[S.lang]||tags.fr;$("#spskip").textContent=sk[S.lang]||sk.fr;if(S.lang==="ar")sp.dir="rtl";
-let done=false;const close=()=>{if(done)return;done=true;sp.classList.add("out");setTimeout(()=>{sp.remove();showNews(false)},600)};
+let done=false;const close=()=>{if(done)return;done=true;sp.classList.add("out");setTimeout(()=>sp.remove(),600)};
 $("#spskip").onclick=close;setTimeout(close,1500)})();
 </script><script>(function(){const T=document.getElementById("tick");if(!T)return;const up=()=>{const s=(typeof t==="function"?t("made"):"Application conçue par")+" "+AUT.name+"  •  "+(typeof t==="function"?t("contact"):"Contact")+" : "+AUT.tel;const sp=T.firstChild;if(sp.textContent!==s)sp.textContent=s};const r0=render;render=function(){r0.apply(this,arguments);up()};up()})();</script></body></html>
