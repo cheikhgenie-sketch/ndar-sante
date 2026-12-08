@@ -94,7 +94,7 @@ main{padding:22px 16px 110px}
 .sfield:focus-within{box-shadow:0 0 0 4px #f5b70066}
 .urg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 6px}
 .urg a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;border:2px solid var(--line);border-radius:14px;padding:10px 4px;background:var(--card);color:var(--ink)}
-.urg a b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;font-weight:800;line-height:1}.urg a span{font-size:.74rem;color:var(--mut);text-align:center;line-height:1.2}
+.urg a b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;font-weight:800;line-height:1}.urg a span{font-size:.875rem;color:var(--mut);text-align:center;line-height:1.2}
 .urg a.samu1{background:var(--rouge);border-color:var(--rouge);color:#fff}.urg a.samu1 span{color:#ffe3e6}
 .aidlink{display:block;width:100%;background:none;border:0;color:var(--g);font-weight:700;text-align:start;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
 .duty{margin:18px -16px 0;background:#0e3b47;color:#fff;padding:20px 16px 16px;position:relative}
@@ -301,11 +301,11 @@ body .pill.wa{background:#1fa855!important;border-color:#1fa855!important;color:
 #splash .sp2{z-index:2}.sp2-skip{z-index:3!important}
 .sp2 h1,.sp2 p{text-shadow:0 2px 16px #000a}
 @media(prefers-reduced-motion:reduce){.sp-vid{display:none}}
-</style><style id="tickcss">#tick{position:fixed;left:0;right:0;bottom:0;z-index:6;height:calc(20px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#0b4d2c;color:#e8f5ec;font-size:11px;letter-spacing:.02em;overflow:hidden;white-space:nowrap;direction:ltr;pointer-events:none}
-#tick span{display:inline-block;line-height:20px;padding-left:100%;animation:tk 24s linear infinite}
+</style><style id="tickcss">#tick{position:fixed;left:0;right:0;bottom:0;z-index:6;height:calc(24px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#0b4d2c;color:#e8f5ec;font-size:13px;letter-spacing:.02em;overflow:hidden;white-space:nowrap;direction:ltr;pointer-events:none}
+#tick span{display:inline-block;line-height:24px;padding-left:100%;animation:tk 24s linear infinite}
 @keyframes tk{to{transform:translateX(-100%)}}
-#nav{bottom:calc(20px + env(safe-area-inset-bottom))!important;padding-bottom:0!important}
-main#app{padding-bottom:132px!important}
+#nav{bottom:calc(24px + env(safe-area-inset-bottom))!important;padding-bottom:0!important}
+main#app{padding-bottom:136px!important}
 @media(prefers-reduced-motion:reduce){#tick span{animation:none;padding-left:0;display:block;text-align:center}}</style><style id="signsm">.sign{gap:9px!important;padding:8px 10px!important;margin:14px 0 4px!important}.sign svg{width:36px!important;height:36px!important}.sign span{font-size:.68rem!important}.sign b{font-size:.8rem!important}.sign a{font-size:.74rem!important}</style></head><body>
 <header class="top"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8e6c9"/><path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#2e7d32"/><path d="M8 52q8-6 16 0t16 0 16 0" stroke="#1565c0" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h1 id="title">Ndar Santé</h1><a class="samu" href="tel:1515" id="samu">SAMU 1515</a></header>
 <div id="splash" role="dialog" aria-label="Ndar Santé">
@@ -324,7 +324,7 @@ main#app{padding-bottom:132px!important}
 <script src="garde.js"></script>
 <script>
 const CO={"Pharmacie Razack": [16.03296, -16.50384], "Pharmacie Principale": [16.02688, -16.50506], "Pharmacie Centrale": [16.0267, -16.50499], "Pharmacie du Boulevard": [16.02399, -16.5062], "Pharmacie Abdoul Aziz Sy": [16.02264, -16.50506], "Pharmacie Guet Ndarienne": [16.02242, -16.50885], "Pharmacie Bouchra": [16.04393, -16.50685], "Pharmacie Khadim Rassoul": [16.02392, -16.494], "Pharmacie Mame Yacine Bob": [16.02005, -16.49662], "Pharmacie Yaye Diabou": [16.0163, -16.49029], "Pharmacie Mame Madia": [16.02524, -16.49653], "Pharmacie Guy Seddelé": [15.99444, -16.48709], "Pharmacie Mame Awa": [15.99889, -16.49582], "Pharmacie Thierno A. O. Dème": [16.01305, -16.4969], "Pharmacie Papa Latsouck Faye": [16.00902, -16.49376], "Pharmacie Ndiolofène": [16.01879, -16.4877], "Pharmacie Alhamdoulilah": [16.00238, -16.4881], "Pharmacie Château d'Eau": [16.01351, -16.49382], "Pharmacie Cheikh Ousmane Mbacké": [16.02532, -16.48767], "Pharmacie Amadou": [16.04103, -16.44255], "Centre hospitalier régional de Saint-Louis": [16.02284, -16.50597], "Centre de santé de Saint-Louis": [16.0111, -16.49335], "Clinique El Hadj Adama Wade": [16.03108, -16.49154], "Clinique Ndiaye": [16.02302, -16.50417], "Cabinet médical Dr Charles Venn": [16.02825, -16.50411]};
-const Z={I:"Île et Langue de Barbarie",1:"Sor I",2:"Sor II",3:"Sor III",S:"Sor (zone non précisée)",N:"Ngallèle",X:"Saint-Louis",E:"Environs de Saint-Louis"};
+const Z={I:"Île et Langue de Barbarie",1:"Sor I",2:"Sor II",3:"Sor III",S:"Sor",N:"Ngallèle",X:"Saint-Louis",E:"Environs de Saint-Louis"};
 const G="Médecine générale",U="Urgences",N="Dentiste";
 const E=[
 ["ph","Pharmacie Razack","I","Face Sapeurs-pompiers","33 961 85 66",["33 961 65 66"]],
@@ -561,5 +561,5 @@ render();offl();
 (function(){const sp=$("#splash"),tags={fr:"Vos soins à Saint-Louis, jour et nuit",en:"Your care in Saint-Louis, day and night",wo:"Sa fajkat ci Ndar, bëccëg ak guddi",ar:"رعايتك في سان لوي، ليلاً ونهاراً"},sk={fr:"Entrer",en:"Enter",wo:"Dugg",ar:"دخول"};
 $("#spwel").textContent=({fr:"Bienvenue à",en:"Welcome to",wo:"Dalal ak jàmm ci",ar:"مرحباً بكم في"})[S.lang]||"Bienvenue à";$("#sptag").textContent=tags[S.lang]||tags.fr;$("#spskip").textContent=sk[S.lang]||sk.fr;if(S.lang==="ar")sp.dir="rtl";
 let done=false;const close=()=>{if(done)return;done=true;sp.classList.add("out");setTimeout(()=>{sp.remove();showNews(false)},600)};
-$("#spskip").onclick=close;setTimeout(close,10000)})();
+$("#spskip").onclick=close;setTimeout(close,1500)})();
 </script><script>(function(){const T=document.getElementById("tick");if(!T)return;const up=()=>{const s=(typeof t==="function"?t("made"):"Application conçue par")+" "+AUT.name+"  •  "+(typeof t==="function"?t("contact"):"Contact")+" : "+AUT.tel;const sp=T.firstChild;if(sp.textContent!==s)sp.textContent=s};const r0=render;render=function(){r0.apply(this,arguments);up()};up()})();</script></body></html>
