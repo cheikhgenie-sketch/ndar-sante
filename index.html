@@ -1,15 +1,25 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ndar Santé</title>
-<meta name="description" content="Pharmacies de garde, hôpitaux, cliniques et numéros d'urgence à Saint-Louis du Sénégal.">
+<title>Pharmacie de garde à Saint-Louis — Ndar Santé</title>
+<meta name="description" content="Pharmacie de garde cette semaine à Saint-Louis du Sénégal (Île, Sor), hôpitaux, cliniques, postes de santé et numéros d'urgence (SAMU 1515). Fonctionne hors connexion.">
+<link rel="canonical" href="https://ndar-sante-sl.pages.dev/">
 <meta name="theme-color" content="#0b6b3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta property="og:title" content="Ndar Santé">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ndar Santé">
+<meta property="og:locale" content="fr_SN">
+<meta property="og:url" content="https://ndar-sante-sl.pages.dev/">
+<meta property="og:title" content="Ndar Santé — pharmacies de garde à Saint-Louis">
 <meta property="og:description" content="Pharmacies de garde et soins à Saint-Louis, jour et nuit.">
-<meta property="og:image" content="icon-512.png">
+<meta property="og:image" content="https://ndar-sante-sl.pages.dev/img/partage.jpg">
+<meta property="og:image:width" content="656">
+<meta property="og:image:height" content="343">
+<meta property="og:image:alt" content="Les quais de Saint-Louis vus du fleuve">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ndar Santé","url":"https://ndar-sante-sl.pages.dev/","description":"Pharmacies de garde, hôpitaux, cliniques et numéros d'urgence à Saint-Louis du Sénégal.","inLanguage":["fr","wo","en","ar"],"about":{"@type":"City","name":"Saint-Louis","containedInPlace":{"@type":"Country","name":"Sénégal"}}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;800&display=swap">
 <style>
 :root{--g:#2e7d32;--gd:#1b5e20;--gl:#e8f5e9;--bg:#f4f6f4;--card:#fff;--ink:#141a15;--mut:#5f6b62;--line:#dfe5e0;--warn:#fff4c2;--wi:#5a4500}
@@ -65,7 +75,7 @@ nav svg{width:26px;height:26px;fill:currentColor}nav button[aria-current=page]{c
 .t-ph svg{fill:#2e7d32;background:#e8f5e9}.t-ho svg{fill:#c62828;background:#ffebee}.t-cl svg{fill:#6a1b9a;background:#f3e5f5}.t-ca svg{fill:#ef6c00;background:#fff3e0}
 .tile[aria-pressed=true]{outline:3px solid var(--g)}
 .panel{background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:10px;box-shadow:0 1px 4px #0002}
-.panel h3{margin:0 0 6px;text-align:center;color:var(--g)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.panel h2{margin:0 0 6px;text-align:center;color:var(--g);font-size:1.17em}.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 .checks label{display:flex;gap:8px;align-items:center;padding:6px 0}.checks input{width:22px;height:22px;accent-color:var(--g)}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--mut);margin:8px 2px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:4px;vertical-align:-1px}
 dl{margin:0}dt{color:var(--mut);font-size:.85rem;margin-top:10px}dd{margin:0}
@@ -125,7 +135,7 @@ main{padding:22px 16px 110px}
 .notice{border-radius:12px;background:#fff6d6;color:#5a4300}
 @media(prefers-color-scheme:dark){.notice{background:#3a3000;color:#ffe08a}}
 .menu,.panel{border:1px solid var(--line);box-shadow:none;border-radius:14px}
-.panel h3{color:var(--ink)}
+.panel h2{color:var(--ink)}
 .map svg{border-radius:14px}
 .aid .n{background:var(--ink);color:var(--card)}.aid h3{display:flex;gap:10px;align-items:center;font-size:1.05rem}.aid .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.9rem}.aid p{margin:6px 0 0}
 .inst h3{margin:14px 0 4px}.inst ol{margin:0;padding-inline-start:20px}
@@ -314,7 +324,7 @@ main#app{padding-bottom:136px!important}
 .cw .callbar{display:flex;justify-content:center;align-items:center;min-height:44px;margin:0 14px 14px;text-decoration:none}</style></head><body>
 <header class="top"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8e6c9"/><path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#2e7d32"/><path d="M8 52q8-6 16 0t16 0 16 0" stroke="#1565c0" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h1 id="title">Ndar Santé</h1><a class="samu" href="tel:1515" id="samu">SAMU 1515</a></header>
 <div id="splash" role="dialog" aria-label="Ndar Santé">
-<video class="sp-vid" src="img/ouverture.mp4" poster="img/ouverture.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+<video class="sp-vid" data-src="img/ouverture.mp4" poster="img/ouverture.jpg" muted playsinline preload="none" aria-hidden="true"></video>
 <div class="sp2">
 <svg class="sp2-cross" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#fff"/><path d="M38 16h20v22h22v20H58v22H38V58H16V38h22z"/></svg>
 <p class="w" id="spwel">Bienvenue à</p>
@@ -476,7 +486,7 @@ const COL={ph:"#0b7a55",ho:"#c62828",cl:"#6a1b9a",ca:"#c2410c",la:"#0369a1",de:"
 function mapSvg(items,center,w,live){const[cx,cy]=P(center[0],center[1]),h=w*1.15,vb=[cx-w/2,cy-h/2,w,h],u=w/400;
 const lab=(la,lo,txt,sz,col="#33503a",it=0)=>{const[x,y]=P(la,lo);return `<text x="${x}" y="${y}" font-size="${sz*u}" fill="${col}" text-anchor="middle" ${it?'font-style="italic"':''} font-weight="700" paint-order="stroke" stroke="#ffffffaa" stroke-width="${2.5*u}">${txt}</text>`};
 const [bx1,by1]=P(16.0245,-16.5035),[bx2,by2]=P(16.0245,-16.4990);
-return `<svg viewBox="${vb.map(v=>v.toFixed(0)).join(" ")}" ${live?'id="geo"':''} role="img" aria-label="${t("map")}"><rect x="-5000" y="-5000" width="30000" height="30000" fill="#a9d3ea"/>
+return `<svg viewBox="${vb.map(v=>v.toFixed(0)).join(" ")}" ${live?'id="geo" role="group"':'role="img"'} aria-label="${t("map")}"><rect x="-5000" y="-5000" width="30000" height="30000" fill="#a9d3ea"/>
 <path d="${poly(MAIN)}" fill="#eef2e6" stroke="#c9d6c2" stroke-width="${u}"/><path d="${poly(SPIT)}" fill="#f3ecd6" stroke="#d9cfae" stroke-width="${u}"/><path d="${poly(ISLAND)}" fill="#eef2e6" stroke="#b7c7b0" stroke-width="${u}"/>
 <line x1="${bx1}" y1="${by1}" x2="${bx2}" y2="${by2}" stroke="#6d6d6d" stroke-width="${5*u}"/>
 ${lab(16.040,-16.5175,"Océan Atlantique",11,"#2a6f97",1)}${lab(16.005,-16.503,"Fleuve Sénégal",11,"#2a6f97",1)}${lab(16.0268,-16.5048,"Île",12)}${lab(16.0135,-16.5105,"Langue de Barbarie",10,"#8a7a45")}${lab(16.023,-16.4925,"Sor",13)}${lab(16.036,-16.470,"Khor",12)}${lab(16.044,-16.446,"Ngallèle",12)}${lab(16.0262,-16.5012,"Pont Faidherbe",8,"#555")}
@@ -484,7 +494,7 @@ ${S.qu&&live?(()=>{const[x,y]=P(...QU[S.qu]);return `<circle cx="${x}" cy="${y}"
 ${items.filter(e=>e.lat!=null).map(e=>{const[x,y]=P(e.lat,e.lon),r=9*u;return `<g class="pin" data-id="${E.indexOf(e)}" tabindex="0" role="button" aria-label="${esc(e.name)}"><path d="M${x} ${y}c${-r*.55} ${-r*.8} ${-r} ${-r*1.1} ${-r} ${-r*1.75}a${r} ${r} 0 0 1 ${2*r} 0c0 ${r*.65} ${-r*.45} ${r*.95} ${-r} ${r*1.75}z" fill="${COL[e.type]}" stroke="${isGarde(e)?"#ffc107":"#fff"}" stroke-width="${(isGarde(e)?3:1.5)*u}" ${e.ap?`stroke-dasharray="${3*u} ${2*u}" fill-opacity=".75"`:""}/><circle cx="${x}" cy="${y-r*1.75}" r="${r*.38}" fill="#fff"/></g>`}).join("")}
 <text x="${vb[0]+vb[2]-4*u}" y="${vb[1]+vb[3]-5*u}" font-size="${8*u}" text-anchor="end" fill="#333">© OpenStreetMap</text></svg>`}
 function mapView(){const items=E.filter(e=>S.chk[e.type]&&(!S.chk.only||isGarde(e))),off=items.filter(e=>e.lat==null);
-return `<div class="panel"><h3>${t("choice")}</h3><div class="checks">${["ph","ho","cl","ca","la","de","po","only"].map(k=>`<label><input type="checkbox" data-chk="${k}" ${S.chk[k]?"checked":""}>${k==="only"?"":`<i class="dot" style="background:${COL[k]}" aria-hidden="true"></i>`}${k==="only"?t("only"):t(k)}</label>`).join("")}</div></div>
+return `<div class="panel"><h2>${t("choice")}</h2><div class="checks">${["ph","ho","cl","ca","la","de","po","only"].map(k=>`<label><input type="checkbox" data-chk="${k}" ${S.chk[k]?"checked":""}>${k==="only"?"":`<i class="dot" style="background:${COL[k]}" aria-hidden="true"></i>`}${k==="only"?t("only"):t(k)}</label>`).join("")}</div></div>
 <div class="map"><div id="mapbox">${mapSvg(items,MV.c,MV.w,1)}</div><div class="zoom"><button id="zin" aria-label="Zoom +">+</button><button id="zout" aria-label="Zoom −">−</button><button id="zre" aria-label="Recentrer">◎</button></div></div>
 <div class="legend"><span><i style="background:#fff;border:3px solid #ffc107"></i>${t("garde")}</span>${S.qu?`<span><i style="background:#1565c0"></i>${S.qu}</span>`:""}</div>
 <p class="mut">${t("mapnote")}</p>${off.length?`<h2>${t("nopos")}</h2>`+off.map(card).join(""):""}`}
@@ -567,6 +577,7 @@ addEventListener("online",offl);addEventListener("offline",offl);
 render();offl();
 (function(){const sp=$("#splash"),tags={fr:"Vos soins à Saint-Louis, jour et nuit",en:"Your care in Saint-Louis, day and night",wo:"Sa fajkat ci Ndar, bëccëg ak guddi",ar:"رعايتك في سان لوي، ليلاً ونهاراً"},sk={fr:"Entrer",en:"Enter",wo:"Dugg",ar:"دخول"};
 $("#spwel").textContent=({fr:"Bienvenue à",en:"Welcome to",wo:"Dalal ak jàmm ci",ar:"مرحباً بكم في"})[S.lang]||"Bienvenue à";$("#sptag").textContent=tags[S.lang]||tags.fr;$("#spskip").textContent=sk[S.lang]||sk.fr;if(S.lang==="ar")sp.dir="rtl";
+const vd=sp.querySelector(".sp-vid"),cn=navigator.connection;if(vd&&!(cn&&(cn.saveData||/(^|-)(2g|3g)$/.test(cn.effectiveType||"")))&&!matchMedia("(prefers-reduced-motion: reduce)").matches){vd.src=vd.dataset.src;vd.play().catch(()=>{})}
 let done=false;const close=()=>{if(done)return;done=true;sp.classList.add("out");setTimeout(()=>sp.remove(),600)};
 $("#spskip").onclick=close;setTimeout(close,1500)})();
 </script><script>(function(){const T=document.getElementById("tick");if(!T)return;const up=()=>{const s=(typeof t==="function"?t("made"):"Application conçue par")+" "+AUT.name+"  •  "+(typeof t==="function"?t("contact"):"Contact")+" : "+AUT.tel;const sp=T.firstChild;if(sp.textContent!==s)sp.textContent=s};const r0=render;render=function(){r0.apply(this,arguments);up()};up()})();</script></body></html>
