@@ -321,7 +321,16 @@ main#app{padding-bottom:136px!important}
 .checks .dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
 .cw{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
 .cw .card{border:0!important;border-radius:0;margin:0;box-shadow:none}
-.cw .callbar{display:flex;justify-content:center;align-items:center;min-height:44px;margin:0 14px 14px;text-decoration:none}</style></head><body>
+.cw .callbar{display:flex;justify-content:center;align-items:center;min-height:44px;margin:0 14px 14px;text-decoration:none}
+/* 12/12/2026 : jour de changement de garde + grand écran */
+.duty .dsub{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-weight:700;font-size:.95rem}
+.duty .dsub::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#f5b700;box-shadow:0 0 0 3px #f5b70055}
+.duty .dsub.old{margin-top:22px;opacity:.8;font-weight:400}.duty .dsub.old::before{background:#b8c2bd;box-shadow:none}
+.drow.old{opacity:.62;filter:grayscale(1)}body.th-vert .drow.old{border-left-color:#9aa5a0;box-shadow:none}
+.garde.oldw{opacity:.7;filter:grayscale(.9)}
+@media(min-width:760px){body{background-image:radial-gradient(circle,var(--line) 1.2px,transparent 1.6px);background-size:24px 24px;background-attachment:fixed}
+main#app{max-width:560px;background:var(--bg);min-height:100vh;box-shadow:0 0 0 1px var(--line),0 12px 48px #0b3d2414}}
+</style></head><body>
 <header class="top"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c8e6c9"/><path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#2e7d32"/><path d="M8 52q8-6 16 0t16 0 16 0" stroke="#1565c0" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h1 id="title">Ndar Santé</h1><a class="samu" href="tel:1515" id="samu">SAMU 1515</a></header>
 <div id="splash" role="dialog" aria-label="Ndar Santé">
 <video class="sp-vid" data-src="img/ouverture.mp4" poster="img/ouverture.jpg" muted playsinline preload="none" aria-hidden="true"></video>
@@ -469,6 +478,9 @@ const CI={ph:'<path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/>',ho:'<path d="M4 3h4v7h8
 function nearHtml(){return `${S.type==="all"&&!S.txt?"":`<div class="sec" id="near"><h2>${t("near")}</h2>${S.type!=="all"?`<button class="link" data-type="all">${t("all")}</button>`:""}</div>
 <div class="bar">${zoneSel()}</div>${S.type!=="all"?`<p class="mut">${t("filter")} : <b>${t(S.type)}</b></p>`:""}
 `}${S.type==="po"?`<p class="mut">${t("ponote")}</p>`:""}<div id="res">${S.type==="all"&&!S.txt?"":filtered().map(card).join("")||`<p class="mut">${t("none")}</p>`}</div>`}
+const dRow=(e,old)=>`<div class="drow${old?" old":""}"><button class="dn" data-id="${E.indexOf(e)}"><span class="dz">${Z[e.z]}</span><b><bdi>${e.name}</bdi></b><span><bdi dir="ltr">${e.tel}</bdi></span></button><a class="call" href="tel:+221${e.tel.replace(/ /g,"")}">${t("call")}</a></div>`;
+function dutyList(G){const c=changeDay();if(!c)return G.map(e=>dRow(e)).join("");const pick=w=>w.ids.map(id=>E.find(e=>e.id===id)).filter(Boolean);
+return `<p class="dsub">${t("startg")} <bdi dir="ltr">${fmt(c.from)} → ${fmt(c.to)}</bdi></p>`+pick(c).map(e=>dRow(e)).join("")+`<p class="dsub old">${t("endg")} <bdi dir="ltr">${fmt(GARDE.from)} → ${fmt(GARDE.to)}</bdi></p>`+pick(GARDE).map(e=>dRow(e,1)).join("")}
 function prox(){const h=new Date().getUTCHours(),hi=h<12?t("morning"):h<18?t("afternoon"):t("evening"),G=sorted(E.filter(isGarde));
 return `<section class="home-hero"><div class="home-h"><p>${hi}</p><h2>${t("tag")}</h2></div>
 <label class="sfield"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="txt" placeholder="${t("search")}" value="${esc(S.txt)}" aria-label="${t("search")}"></label></section>
@@ -476,7 +488,7 @@ return `<section class="home-hero"><div class="home-h"><p>${hi}</p><h2>${t("tag"
 <div class="urg" role="group" aria-label="${t("urgent")}">${[["1515","samu","samu1"],["18","fire",""],["17","police",""],["112","single",""]].map(([n,k,c])=>`<a class="${c}" href="tel:${n}"><b>${n}</b><span>${t(k)}</span></a>`).join("")}</div>
 <button class="aidlink" data-sub2="aid">${t("aid")}</button>
 ${socBig()}
-<section class="duty"><h2>${t("gweek")}</h2>${gardeOk()?`<p class="when">${t("week")} <bdi dir="ltr">${fmt(GARDE.from)} – ${fmt((changeDay()||GARDE).to)}</bdi></p>${changeDay()?`<p class="conf"><b>${t("change")}</b></p>`:""}${G.map(e=>`<div class="drow"><button class="dn" data-id="${E.indexOf(e)}"><span class="dz">${Z[e.z]}</span><b><bdi>${e.name}</bdi></b><span><bdi dir="ltr">${e.tel}</bdi></span></button><a class="call" href="tel:+221${e.tel.replace(/ /g,"")}">${t("call")}</a></div>`).join("")}<p class="conf">${confTxt()}</p>`:`<p class="when">${t("expired")}</p><a class="call drow" href="https://dimomed.com/pharmacie-de-garde-saint-louis/" target="_blank" rel="noopener">${t("check")}</a>`}</section>
+<section class="duty"><h2>${t("gweek")}</h2>${gardeOk()?`<p class="when">${t("week")} <bdi dir="ltr">${fmt(GARDE.from)} – ${fmt((changeDay()||GARDE).to)}</bdi></p>${changeDay()?`<p class="conf"><b>${t("change")}</b></p>`:""}${dutyList(G)}<p class="conf">${confTxt()}</p>`:`<p class="when">${t("expired")}</p><a class="call drow" href="https://dimomed.com/pharmacie-de-garde-saint-louis/" target="_blank" rel="noopener">${t("check")}</a>`}</section>
 <section class="cats"><h2>${t("cats")}</h2><div class="tiles">${["ph","ho","cl","ca","la","de","po"].map(k=>`<button class="tile t-${k}" data-type="${k}" aria-pressed="${S.type===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${CI[k]}</svg><b>${t(k)}</b><small>${E.filter(e=>e.type===k).length} ${t("places")}</small></button>`).join("")}</div></section>
 </div><div id="nearbox">${nearHtml()}</div><div class="notice" style="margin-top:18px">${t("notice")}</div>${sign()}`}
 // carte géographique : projection en mètres
@@ -512,10 +524,10 @@ box.onpointermove=e=>{if(!st)return;const dx=e.clientX-st[0],dy=e.clientY-st[1];
 box.onpointerup=box.onpointerleave=()=>{st=null;setTimeout(()=>moved=false,0)};
 box.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.8:1.25)};redraw()}
 function gardeBox(){if(!gardeOk())return `<section class="garde"><strong>${t("expired")}</strong><p><a class="pill" href="https://dimomed.com/pharmacie-de-garde-saint-louis/" target="_blank" rel="noopener">${t("check")}</a></p></section>`;
-if(changeDay())return `<section class="garde"><p><b>${t("change")}</b></p></section>`+weekBox(CAL[CUR],"endg")+weekBox(changeDay(),"startg");
+if(changeDay())return `<section class="garde"><p><b>${t("change")}</b></p></section>`+weekBox(changeDay(),"startg")+weekBox(CAL[CUR],"endg");
 return `<section class="garde"><small>${t("week")} <bdi dir="ltr">${fmt(GARDE.from)} → ${fmt(GARDE.to)}</bdi></small><p>${confTxt()}</p>${sorted(E.filter(isGarde)).map(gardeRow).join("")}</section>`}
 const CUR=Math.max(0,CAL.findIndex(w=>w.from===GARDE.from));
-function weekBox(w,lab){return `<section class="garde">${lab?`<strong>${t(lab)}</strong><br>`:""}<small>${t("week")} <bdi dir="ltr">${fmt(w.from)} → ${fmt(w.to)}</bdi></small><p>${t("auto").replace("{src}",GARDE.src).replace("{d}",fmt(GARDE.releve))}</p>${w.ids.map(id=>E.find(e=>e.id===id)).filter(Boolean).map(gardeRow).join("")}</section>`}
+function weekBox(w,lab){return `<section class="garde${lab==="endg"?" oldw":""}">${lab?`<strong>${t(lab)}</strong><br>`:""}<small>${t("week")} <bdi dir="ltr">${fmt(w.from)} → ${fmt(w.to)}</bdi></small><p>${t("auto").replace("{src}",GARDE.src).replace("{d}",fmt(GARDE.releve))}</p>${w.ids.map(id=>E.find(e=>e.id===id)).filter(Boolean).map(gardeRow).join("")}</section>`}
 function gardesView(){const k=Math.min(CAL.length-1,Math.max(0,S.gw??CUR)),off=k-CUR;const dis=b=>b?' disabled style="opacity:.4"':"";
 return (k===CUR?gardeBox():weekBox(CAL[k]))+`<div class="row"><button class="pill" data-gw="${k-1}"${dis(k===0)}>${t("prev")}</button><button class="pill" data-gw="${k+1}"${dis(k===CAL.length-1)}>${t("next")}</button></div>${k!==CUR?`<p class="row"><button class="pill" data-gw="${CUR}">${t("week")} ${fmt(CAL[CUR].from)}</button></p>`:""}<p class="mut">${t("calnote")}</p>`}
 const mi=(id,ic,label,href)=>href?`<a href="${href}" target="_blank" rel="noopener">${ico(ic)}${label}${ico("ch","ch")}</a>`:`<button data-sub="${id}">${ico(ic)}${label}${ico("ch","ch")}</button>`;
