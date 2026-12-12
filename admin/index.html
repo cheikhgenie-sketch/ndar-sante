@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administration — Ndar Santé</title>
+<meta name="theme-color" content="#0b6b3a">
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{--g:#0b6b3a;--gd:#084d2a;--gl:#e6f4ec;--ink:#0b3d24;--mut:#5b6e63;--line:#d5e8dc;--bg:#f4f8f5;--card:#fff;--red:#c81d34;--warn:#fff4d1}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #f5b700;outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px}
+header h1{margin:0;font-size:1.1rem;flex:1}header small{display:block;font-weight:400;opacity:.85;font-size:.78rem}
+header a,header button{color:#fff;background:#ffffff22;border:0;border-radius:10px;padding:8px 12px;text-decoration:none;font-size:.88rem}
+main{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+h2{font-size:1.2rem;margin:18px 0 8px}h3{margin:0 0 8px;font-size:1.05rem}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+input,select{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus{border-color:var(--g)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--g);font-weight:700;padding:8px 16px}
+.btn.full{background:var(--g);color:#fff}.btn.red{border-color:var(--red);color:var(--red)}.btn.small{min-height:36px;padding:4px 10px;font-size:.88rem}
+.tabs{display:flex;gap:8px;margin:4px 0 6px}.tabs button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.mut{color:var(--mut);font-size:.88rem}.note{background:var(--warn);border-radius:12px;padding:10px 12px;font-size:.9rem}
+.week{border-left:6px solid var(--g)}.week.past{opacity:.6;border-left-color:#9aa5a0}.week.now{box-shadow:0 0 0 3px #f5b70088}
+.week .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:12px}.chk input{width:24px;height:24px;min-height:0;accent-color:var(--g)}
+.list button.it{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;min-height:52px}
+.it b{display:block}.it span{font-size:.85rem;color:var(--mut)}
+.tag{font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--gl);color:var(--g);white-space:nowrap}.tag.off{background:#f6dcdf;color:var(--red)}.tag.mod{background:#fff1c2;color:#6b4e00}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:2px solid var(--g);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center}
+.bar .st{flex:1;max-width:460px;font-size:.88rem;color:var(--mut)}.bar .st.err{color:var(--red);font-weight:700}.bar .st.ok{color:var(--g);font-weight:700}
+.login{max-width:420px;margin:40px auto}@media(max-width:560px){.week .row>*{flex-basis:100%}}.hidden{display:none!important}
+</style></head><body>
+<header><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#fff"/><path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#0b6b3a"/></svg>
+<h1>Ndar Santé<small>Espace administrateur</small></h1><a href="../" target="_blank" rel="noopener">Voir le site</a><button id="out" class="hidden">Sortir</button></header>
+<main id="app"><p class="mut">Chargement…</p></main>
+<div class="bar hidden" id="bar"><span class="st" id="st" role="status">Aucune modification.</span><button class="btn full" id="save">Enregistrer et publier</button></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TYPES={ph:"Pharmacie",ho:"Hôpital / centre de santé",po:"Poste de santé",cl:"Clinique",ca:"Cabinet médical",la:"Laboratoire",de:"Dentiste"};
+const SECT=["Île et Langue de Barbarie","Sor I","Sor II","Sor III"];
+const ss={get(k){try{return sessionStorage.getItem(k)||""}catch{return ""}},set(k,v){try{v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k)}catch{}}};
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=(d,n)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const fmt=d=>d.split("-").reverse().join("/");
+let CODE=ss.get("nd_code"),BASE=null,D=null,dirty=false,view="gardes",cur=null,q="";
+
+async function api(method,body){const r=await fetch("../api/admin",{method,headers:{"x-admin-code":CODE,"content-type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store"});let j={};try{j=await r.json()}catch{}if(!r.ok)throw Object.assign(new Error(j.erreur||("Erreur "+r.status)),{status:r.status});return j}
+
+// Données de base du site (liste des établissements dans index.html, calendrier dans garde.js)
+async function loadBase(){
+  const [html,gjs]=await Promise.all([fetch("../index.html",{cache:"no-store"}).then(r=>r.text()),fetch("../garde.js",{cache:"no-store"}).then(r=>r.text())]);
+  const a=html.indexOf("const CO="),m=html.indexOf("].map(a=>({id:",a),b=html.indexOf("}));",m)+4;
+  if(a<0||m<0||b<4)throw new Error("Liste des établissements introuvable dans le site.");
+  const {E,Z}=new Function(html.slice(a,b)+"\nreturn {E,Z};")();
+  const {CAL}=new Function(gjs+"\nreturn {CAL};")();
+  return {E,Z,CAL};
+}
+const norm=d=>({cal:Array.isArray(d.cal)?d.cal:[],calDel:Array.isArray(d.calDel)?d.calDel:[],appel:d.appel&&typeof d.appel==="object"?d.appel:{},etab:d.etab&&typeof d.etab==="object"?d.etab:{},maj:d.maj||""});
+
+// Calendrier fusionné : celui du site, corrigé par l'administration
+function weeks(){const m=new Map();for(const w of BASE.CAL)m.set(w.from,{from:w.from,to:w.to,ids:w.ids.slice(),base:1});
+  for(const f of D.calDel)m.delete(f);for(const w of D.cal)m.set(w.from,{from:w.from,to:w.to,ids:w.ids.slice(),base:m.get(w.from)?.base});
+  return [...m.values()].sort((a,b)=>a.from<b.from?-1:1)}
+function setWeek(w){D.cal=D.cal.filter(x=>x.from!==w.from);D.cal.push({from:w.from,to:w.to,ids:w.ids.slice(0,4)});D.calDel=D.calDel.filter(f=>f!==w.from);touch()}
+// Établissements fusionnés
+function etabs(){const out=BASE.E.map(e=>({...e,alt:(e.alt||[]).slice(),base:1}));
+  for(const [name,d] of Object.entries(D.etab)){let e=out.find(x=>x.name===name);if(!e){if(!d.add)continue;e={name,type:"ph",z:"X",q:"",tel:"",alt:[],h:"",lat:null,lon:null};out.push(e)}
+    for(const k of ["type","z","q","tel","h"])if(typeof d[k]==="string")e[k]=d[k];if(Array.isArray(d.alt))e.alt=d.alt.slice();if(typeof d.lat==="number"){e.lat=d.lat;e.lon=d.lon}else if(d.lat===null){e.lat=null;e.lon=null}
+    e.hide=!!d.hide;e.mod=1}
+  return out.sort((a,b)=>a.name.localeCompare(b.name,"fr"))}
+const pharmas=()=>etabs().filter(e=>e.type==="ph"&&!e.hide).map(e=>e.name);
+
+function touch(){dirty=true;status("Modifications non publiées. Touchez « Enregistrer et publier ».")}
+function status(t,c=""){const s=$("#st");s.textContent=t;s.className="st "+c}
+
+function loginView(msg){$("#bar").classList.add("hidden");$("#out").classList.add("hidden");
+  $("#app").innerHTML=`<form class="card login" id="lf"><h2>Connexion</h2><p class="mut">Entrez le code administrateur de Ndar Santé.</p><label for="code">Code</label><input id="code" type="password" autocomplete="current-password" required>${msg?`<p class="note" role="alert">${esc(msg)}</p>`:""}<p><button class="btn full" style="width:100%">Entrer</button></p></form>`;
+  $("#code").focus();$("#lf").onsubmit=async ev=>{ev.preventDefault();CODE=$("#code").value;await start()}}
+
+async function start(){
+  try{const [b,j]=await Promise.all([BASE?Promise.resolve(BASE):loadBase(),api("GET")]);BASE=b;D=norm(j.data||{});ss.set("nd_code",CODE);
+    $("#bar").classList.remove("hidden");$("#out").classList.remove("hidden");status(D.maj?"Dernière publication : "+new Date(D.maj).toLocaleString("fr-FR"):"Aucune modification publiée pour l'instant.");render()}
+  catch(e){if(e.status===401){ss.set("nd_code","");CODE="";loginView("Code incorrect.")}else if(e.status===503){loginView(e.message+" Voir les instructions de mise en place.")}else{loginView("Impossible de charger : "+e.message)}}}
+
+function render(){const a=$("#app");
+  const tabs=`<div class="tabs" role="group" aria-label="Rubrique"><button data-v="gardes" aria-pressed="${view==="gardes"}">Gardes</button><button data-v="etab" aria-pressed="${view==="etab"||view==="fiche"}">Établissements</button></div>`;
+  if(view==="gardes")a.innerHTML=tabs+gardesHtml();else if(view==="etab")a.innerHTML=tabs+etabHtml();else a.innerHTML=tabs+ficheHtml();
+  a.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;cur=null;render()});bindView()}
+
+function gardesHtml(){const t=today(),W=weeks().filter(w=>w.to>=addDays(t,-7)),P=pharmas();
+  const opt=sel=>`<option value="">— choisir —</option>`+P.map(n=>`<option ${n===sel?"selected":""}>${esc(n)}</option>`).join("")+(sel&&!P.includes(sel)?`<option selected>${esc(sel)}</option>`:"");
+  return `<h2>Pharmacies de garde</h2><p class="mut">Une semaine va du samedi au samedi suivant. Une pharmacie par secteur. Cochez « confirmée par appel » quand vous avez appelé : le site l'affiche.</p>`+
+  W.map(w=>{const now=t>=w.from&&t<w.to,ends=w.to===t,past=w.to<t;return `<div class="card week ${now?"now":""} ${past||ends?"past":""}" data-w="${w.from}"><div class="hd"><h3>${now?"Cette semaine · ":ends?"Se termine aujourd'hui · ":""}${fmt(w.from)} → ${fmt(w.to)}</h3><button class="btn red small" data-del="${w.from}">Supprimer</button></div>
+  <div class="row">${SECT.map((s,i)=>`<div><label for="s${w.from}${i}">${s}</label><select id="s${w.from}${i}" data-slot="${i}">${opt(w.ids[i]||"")}</select></div>`).join("")}</div>
+  <label class="chk"><input type="checkbox" data-appel ${D.appel[w.from]?"checked":""}> Garde confirmée par appel${D.appel[w.from]?` <span class="mut">(le ${fmt(D.appel[w.from])})</span>`:""}</label></div>`}).join("")+
+  `<p><button class="btn full" id="addw">+ Ajouter la semaine suivante</button></p>`}
+
+function etabHtml(){const L=etabs(),n=x=>x.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(),f=L.filter(e=>!q||n(e.name+" "+e.q).includes(n(q)));
+  return `<h2>Établissements</h2><div class="row"><div style="flex:3"><label for="q">Rechercher</label><input id="q" type="search" value="${esc(q)}" placeholder="Nom, quartier…"></div></div>
+  <p><button class="btn full" id="adde">+ Ajouter un établissement</button></p><p class="mut">${f.length} sur ${L.length}</p>
+  <div class="list">${f.map(e=>`<button class="it" data-n="${esc(e.name)}"><span><b>${esc(e.name)}</b><span>${esc(TYPES[e.type]||e.type)} · ${esc(BASE.Z[e.z]||"")}${e.tel?" · "+esc(e.tel):""}</span></span>${e.hide?`<span class="tag off">Masqué</span>`:e.mod?`<span class="tag mod">Modifié</span>`:e.lat==null?`<span class="tag">Sans position</span>`:""}</button>`).join("")}</div>`}
+
+function ficheHtml(){const isNew=!cur,e=isNew?{name:"",type:"ph",z:"X",q:"",tel:"",alt:[],h:"",lat:null,lon:null}:etabs().find(x=>x.name===cur);if(!e){view="etab";return etabHtml()}
+  const zones=Object.entries(BASE.Z);
+  return `<p><button class="btn small" id="back">← Retour à la liste</button></p><div class="card"><h2 style="margin-top:0">${isNew?"Nouvel établissement":esc(e.name)}</h2>
+  ${isNew?`<label for="f_name">Nom complet</label><input id="f_name" placeholder="Ex. Pharmacie Nouvelle Espérance">`:""}
+  <div class="row"><div><label for="f_type">Type</label><select id="f_type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${e.type===k?"selected":""}>${v}</option>`).join("")}</select></div>
+  <div><label for="f_z">Secteur</label><select id="f_z">${zones.map(([k,v])=>`<option value="${k}" ${e.z===k?"selected":""}>${esc(v)}</option>`).join("")}</select></div></div>
+  <label for="f_q">Adresse ou repère</label><input id="f_q" value="${esc(e.q)}">
+  <div class="row"><div><label for="f_tel">Téléphone</label><input id="f_tel" type="tel" inputmode="tel" value="${esc(e.tel)}" placeholder="33 961 00 00"></div>
+  <div><label for="f_alt">Autres numéros (séparés par /)</label><input id="f_alt" value="${esc((e.alt||[]).join(" / "))}"></div></div>
+  <label for="f_h">Horaires</label><input id="f_h" value="${esc(e.h)}" placeholder="Ex. 8 h-22 h, garde de nuit selon calendrier">
+  <div class="row"><div><label for="f_lat">Latitude</label><input id="f_lat" inputmode="decimal" value="${e.lat??""}" placeholder="16.0244"></div><div><label for="f_lon">Longitude</label><input id="f_lon" inputmode="decimal" value="${e.lon??""}" placeholder="-16.4963"></div></div>
+  <p><button class="btn small" id="gps">📍 Prendre ma position actuelle</button> <span class="mut" id="gpsst"></span></p>
+  ${!isNew?`<label class="chk"><input type="checkbox" id="f_hide" ${e.hide?"checked":""}> Masquer cet établissement sur le site</label>`:""}
+  <p class="row"><button class="btn full" id="ok">Valider la fiche</button>${!isNew&&D.etab[e.name]&&!D.etab[e.name].add?`<button class="btn" id="reset">Annuler mes changements</button>`:""}</p>
+  <p class="mut">« Valider la fiche » garde les changements ici ; ils seront en ligne après « Enregistrer et publier ».</p></div>`}
+
+function bindView(){const a=$("#app");
+  if(view==="gardes"){
+    a.querySelectorAll(".week").forEach(c=>{const f=c.dataset.w,get=()=>weeks().find(w=>w.from===f);
+      c.querySelectorAll("[data-slot]").forEach(s=>s.onchange=()=>{const w=get();w.ids[+s.dataset.slot]=s.value;for(let i=0;i<4;i++)w.ids[i]=w.ids[i]||"";setWeek(w)});
+      c.querySelector("[data-appel]").onchange=ev=>{if(ev.target.checked)D.appel[f]=today();else delete D.appel[f];touch();render()};
+      c.querySelector("[data-del]").onclick=()=>{if(!confirm("Supprimer la semaine du "+fmt(f)+" ?"))return;D.cal=D.cal.filter(x=>x.from!==f);if(BASE.CAL.some(w=>w.from===f)&&!D.calDel.includes(f))D.calDel.push(f);delete D.appel[f];touch();render()}});
+    $("#addw").onclick=()=>{const W=weeks(),last=W[W.length-1],from=last?last.to:today();setWeek({from,to:addDays(from,7),ids:["","","",""]});render()}}
+  if(view==="etab"){const i=$("#q");i.oninput=()=>{q=i.value;const p=i.selectionStart;render();const j=$("#q");j.focus();j.setSelectionRange(p,p)};
+    a.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{cur=b.dataset.n;view="fiche";render();scrollTo(0,0)});$("#adde").onclick=()=>{cur=null;view="fiche";render();scrollTo(0,0)}}
+  if(view==="fiche"){$("#back").onclick=()=>{view="etab";render()};
+    $("#gps").onclick=()=>{const s=$("#gpsst");if(!navigator.geolocation){s.textContent="Position non disponible sur cet appareil.";return}s.textContent="Recherche…";
+      navigator.geolocation.getCurrentPosition(p=>{$("#f_lat").value=p.coords.latitude.toFixed(5);$("#f_lon").value=p.coords.longitude.toFixed(5);s.textContent="Position prise (précision "+Math.round(p.coords.accuracy)+" m)."},()=>s.textContent="Position refusée ou introuvable.",{enableHighAccuracy:true,timeout:15000})};
+    const r=$("#reset");if(r)r.onclick=()=>{delete D.etab[cur];touch();view="etab";render()};
+    $("#ok").onclick=()=>{const v=id=>($("#"+id)?.value||"").trim(),name=cur||v("f_name");
+      if(!name){alert("Indiquez le nom.");return}
+      if(!cur&&etabs().some(e=>e.name.toLowerCase()===name.toLowerCase())){alert("Un établissement porte déjà ce nom.");return}
+      const lat=v("f_lat").replace(",","."),lon=v("f_lon").replace(",","."),la=parseFloat(lat),lo=parseFloat(lon);
+      if((lat||lon)&&(!(la>15.8&&la<16.3)||!(lo>-16.7&&lo<-16.2))){alert("La position doit être à Saint-Louis (latitude vers 16.0, longitude vers -16.5).");return}
+      const d={type:v("f_type"),z:v("f_z"),q:v("f_q"),tel:v("f_tel"),alt:v("f_alt").split("/").map(x=>x.trim()).filter(Boolean).slice(0,6),h:v("f_h"),lat:lat?la:null,lon:lon?lo:null};
+      if(!cur)d.add=1;else if(D.etab[cur]?.add)d.add=1;if($("#f_hide")?.checked)d.hide=1;D.etab[name]=d;touch();view="etab";cur=null;render()}}}
+
+$("#save").onclick=async()=>{const empty=weeks().filter(w=>w.to>=today()&&w.ids.filter(Boolean).length<4);
+  if(empty.length&&!confirm("Certaines semaines n'ont pas 4 pharmacies ("+empty.map(w=>fmt(w.from)).join(", ")+"). Publier quand même ?"))return;
+  const b=$("#save");b.disabled=true;status("Publication…");
+  try{const j=await api("POST",D);D.maj=j.maj;dirty=false;status("Publié sur le site le "+new Date(j.maj).toLocaleString("fr-FR")+".","ok")}
+  catch(e){status("Échec : "+e.message,"err");if(e.status===401){ss.set("nd_code","");setTimeout(()=>loginView("Code incorrect ou changé."),1200)}}finally{b.disabled=false}};
+$("#out").onclick=()=>{if(dirty&&!confirm("Des modifications ne sont pas publiées. Sortir quand même ?"))return;ss.set("nd_code","");CODE="";D=null;loginView()};
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+CODE?start():loginView();
+</script></body></html>
