@@ -1,5 +1,5 @@
 // Ndar Santé : mode hors ligne
-const C="ndar-sante-v13",F=["./","index.html","social/","garde.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","img/pont.jpg","img/quais.jpg","img/nuit.jpg","img/ouverture.jpg"];
+const C="ndar-sante-v14",F=["./","index.html","social/","garde.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","img/pont.jpg","img/quais.jpg","img/nuit.jpg","img/ouverture.jpg"];
 const FONTS=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 // Délai maximal d'attente du réseau avant d'afficher la copie enregistrée (signal faible)
 const WAIT=3000;
@@ -11,6 +11,8 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;c
   // Polices : copie locale d'abord
   if(FONTS.test(r.url)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(n=>{if(n.ok||n.type==="opaque"){const c=n.clone();caches.open(C).then(x=>x.put(r,c)).catch(()=>{})}return n})));return}
   if(u.origin!==location.origin)return;
+  // Les échanges avec le serveur (avis, administration) ne sont jamais gardés
+  if(u.pathname.startsWith("/api/"))return;
   // La vidéo d'ouverture n'est jamais mise en cache (trop lourde)
   if(u.pathname.endsWith(".mp4"))return;
   const saved=()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==="navigate"?caches.match("index.html"):undefined));

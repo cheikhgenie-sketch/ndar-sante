@@ -90,10 +90,20 @@ async function start(){
   catch(e){if(e.status===401){ss.set("nd_code","");CODE="";loginView("Code incorrect.")}else if(e.status===503){loginView(e.message+" Voir les instructions de mise en place.")}else{loginView("Impossible de charger : "+e.message)}}}
 
 function render(){const a=$("#app");
-  const tabs=`<div class="tabs" role="group" aria-label="Rubrique"><button data-v="gardes" aria-pressed="${view==="gardes"}">Gardes</button><button data-v="etab" aria-pressed="${view==="etab"||view==="fiche"}">Établissements</button></div>`;
+  const tabs=`<div class="tabs" role="group" aria-label="Rubrique"><button data-v="gardes" aria-pressed="${view==="gardes"}">Gardes</button><button data-v="etab" aria-pressed="${view==="etab"||view==="fiche"}">Établissements</button><button data-v="avis" aria-pressed="${view==="avis"}">Avis</button></div>`;
+  if(view==="avis"){a.innerHTML=tabs+`<h2>Avis des visiteurs</h2><div id="avl"><p class="mut">Chargement…</p></div>`;a.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;cur=null;render()});loadAvis();return}
   if(view==="gardes")a.innerHTML=tabs+gardesHtml();else if(view==="etab")a.innerHTML=tabs+etabHtml();else a.innerHTML=tabs+ficheHtml();
   a.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;cur=null;render()});bindView()}
 
+async function loadAvis(){const el=$("#avl");
+  try{const r=await fetch("../api/avis",{headers:{"x-admin-code":CODE},cache:"no-store"});const j=await r.json();if(!r.ok)throw new Error(j.erreur||r.status);
+    const A=j.avis||[],n=A.length,m=n?A.reduce((s,x)=>s+x.n,0)/n:0,L={fr:"Français",wo:"Wolof",en:"Anglais",ar:"Arabe"};
+    const bars=[5,4,3,2,1].map(k=>{const c=A.filter(x=>x.n===k).length,w=n?Math.round(100*c/n):0;return `<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="width:3em">${k} ★</span><span style="flex:1;background:var(--gl);border-radius:6px;height:14px"><span style="display:block;height:14px;border-radius:6px;background:#f5b700;width:${w}%"></span></span><span style="width:2.5em;text-align:right">${c}</span></div>`}).join("");
+    el.innerHTML=n?`<div class="card"><p style="font-size:2rem;font-weight:800;margin:0">${m.toFixed(1).replace(".",",")} / 5</p><p class="mut">${n} avis</p>${bars}</div>`+
+      A.map(x=>`<div class="card"><div class="hd" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="color:#c99600">${"★".repeat(x.n)}${"☆".repeat(5-x.n)}</b><span class="mut">${new Date(x.d).toLocaleString("fr-FR")} · ${L[x.l]||x.l}</span></div>${x.c?`<p dir="auto" style="margin:8px 0 0;white-space:pre-wrap">${esc(x.c)}</p>`:""}<p style="margin:8px 0 0"><button class="btn red small" data-avdel="${esc(x.id)}">Supprimer</button></p></div>`).join("")
+      :`<p class="mut">Aucun avis pour l'instant.</p>`;
+    el.querySelectorAll("[data-avdel]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer cet avis ?"))return;const r=await fetch("../api/avis?id="+encodeURIComponent(b.dataset.avdel),{method:"DELETE",headers:{"x-admin-code":CODE}});if(r.ok)loadAvis();else alert("Suppression impossible.")})}
+  catch(e){el.innerHTML=`<p class="note">Impossible de charger les avis : ${esc(String(e.message||e))}</p>`}}
 function gardesHtml(){const t=today(),W=weeks().filter(w=>w.to>=addDays(t,-7)),P=pharmas();
   const opt=sel=>`<option value="">— choisir —</option>`+P.map(n=>`<option ${n===sel?"selected":""}>${esc(n)}</option>`).join("")+(sel&&!P.includes(sel)?`<option selected>${esc(sel)}</option>`:"");
   return `<h2>Pharmacies de garde</h2><p class="mut">Une semaine va du samedi au samedi suivant. Une pharmacie par secteur. Cochez « confirmée par appel » quand vous avez appelé : le site l'affiche.</p>`+
