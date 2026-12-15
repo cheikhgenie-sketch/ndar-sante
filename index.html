@@ -623,7 +623,12 @@ if(!f.n||!f.p){S.form=f;S.msg=t("fill");render();return}f.msg=`Ndar Santé — $
 on("#copymsg","onclick",async()=>{try{await navigator.clipboard.writeText(S.form.msg);S.msg=t("msgcopied")}catch{S.msg=t("nocopy")}render()})}
 function showNews(){$("#modal").innerHTML=newsModal();$("#okm").focus();
 $("#okm").onclick=()=>{$("#modal").innerHTML=""}}
-if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!/claude/.test(location.hostname)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!/claude/.test(location.hostname)){// Mises à jour automatiques : on vérifie la nouvelle version à chaque retour sur l'application et toutes les 30 min ;
+// quand elle est installée, la page se recharge d'elle-même pendant que l'application est en arrière-plan (jamais pendant que la personne lit ou appelle).
+navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{const chk=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,18e5)}).catch(()=>{});
+let had=!!navigator.serviceWorker.controller,pend=false;
+navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had){had=true;return}if(document.hidden)location.reload();else pend=true});
+document.addEventListener("visibilitychange",()=>{if(pend&&document.hidden)location.reload()})}
 const offl=()=>{const b=$("#offline");if(!b)return;b.hidden=navigator.onLine;b.textContent=({fr:"Hors connexion : vous voyez la dernière version enregistrée. Les numéros d'urgence fonctionnent toujours.",en:"Offline: showing the last saved version. Emergency numbers still work.",wo:"Amul connexion : yii ngay gis ñoo mujj a denc. Nimero urgence yi dañuy dox.",ar:"دون اتصال: تُعرض آخر نسخة محفوظة. أرقام الطوارئ تعمل دائماً."})[S.lang]||""};
 addEventListener("online",offl);addEventListener("offline",offl);
 render();offl();
