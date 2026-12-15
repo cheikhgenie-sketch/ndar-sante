@@ -305,6 +305,10 @@ a.loc{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-
 #avisbox textarea{width:100%;min-height:70px;font:inherit;font-size:16px;border:1.5px solid #d5e8dc;border-radius:10px;padding:8px}
 #avisbox .row{display:flex;gap:8px;margin-top:8px}#avisbox .row button{flex:1;min-height:46px;border-radius:12px;font-weight:700;font-size:1rem;border:2px solid #0b6b3a;background:#fff;color:#0b6b3a}
 #avisbox .row .send{background:#0b6b3a;color:#fff}#avisbox .mut{font-size:.82rem;color:#5b6e63}#avisbox[hidden]{display:none}
+.avbig{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:14px;border-radius:18px;background:#fff;color:#0b3d24;border:2px solid #f5b700;font:inherit;text-align:start;cursor:pointer;box-shadow:0 4px 14px #0b6b3a22}
+.avbig svg{width:44px;height:44px;padding:9px;box-sizing:border-box;border-radius:50%;background:#fff8e0;fill:#f5b700;flex:none}
+.avbig span{display:flex;flex-direction:column;flex:1;min-width:0}.avbig b{font-size:1.15rem}.avbig small{font-size:.86rem;color:#5b6e63}
+.avbig em{font-style:normal;font-weight:800;background:#0b6b3a;color:#fff;border-radius:12px;padding:10px 14px;flex:none}
 body .pill.wa{background:#1fa855!important;border-color:#1fa855!important;color:#fff!important}
 /* choix du style */
 .sign{display:flex;gap:12px;align-items:center;margin:20px 0 6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.sign svg{width:56px;height:56px;flex:none}.sign div{display:flex;flex-direction:column;gap:1px}.sign span{font-size:.82rem;color:var(--mut)}.sign b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}.sign a{color:var(--g);font-weight:700;text-decoration:none}
@@ -517,6 +521,7 @@ return `<section class="home-hero"><div class="home-h"><p>${hi}</p><h2>${t("tag"
 <button class="aidlink" data-sub2="aid">${t("aid")}</button>
 ${socBig()}
 <section class="duty"><h2>${t("gweek")}</h2>${gardeOk()?`<p class="when">${t("week")} <bdi dir="ltr">${fmt(GARDE.from)} – ${fmt((changeDay()||GARDE).to)}</bdi></p>${changeDay()?`<p class="conf"><b>${t("change")}</b></p>`:""}${dutyList(G)}<p class="conf">${confTxt()}</p>`:`<p class="when">${t("expired")}</p><a class="call drow" href="https://dimomed.com/pharmacie-de-garde-saint-louis/" target="_blank" rel="noopener">${t("check")}</a>`}</section>
+${avisBig()}
 <section class="cats"><h2>${t("cats")}</h2><div class="tiles">${["ph","ho","cl","ca","la","de","po"].map(k=>`<button class="tile t-${k}" data-type="${k}" aria-pressed="${S.type===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${CI[k]}</svg><b>${t(k)}</b><small>${E.filter(e=>e.type===k).length} ${t("places")}</small></button>`).join("")}</div></section>
 </div><div id="nearbox">${nearHtml()}</div><div class="notice" style="margin-top:18px">${t("notice")}</div>${sign()}`}
 // carte géographique : projection en mètres
@@ -560,6 +565,7 @@ function gardesView(){const k=Math.min(CAL.length-1,Math.max(0,S.gw??CUR)),off=k
 return (k===CUR?gardeBox():weekBox(CAL[k]))+`<div class="row"><button class="pill" data-gw="${k-1}"${dis(k===0)}>${t("prev")}</button><button class="pill" data-gw="${k+1}"${dis(k===CAL.length-1)}>${t("next")}</button></div>${k!==CUR?`<p class="row"><button class="pill" data-gw="${CUR}">${t("week")} ${fmt(CAL[CUR].from)}</button></p>`:""}<p class="mut">${t("calnote")}</p>`}
 const mi=(id,ic,label,href)=>href?`<a href="${href}" target="_blank" rel="noopener">${ico(ic)}${label}${ico("ch","ch")}</a>`:`<button data-sub="${id}">${ico(ic)}${label}${ico("ch","ch")}</button>`;
 const socLink=()=>`<div class="menu"><a href="social/">${ico("info")}${{fr:"Aide sociale : démarches et annuaire",wo:"Ndimbal : démarches ak annuaire (français)",en:"Social help (in French)",ar:"المساعدة الاجتماعية (بالفرنسية)"}[S.lang]||"Aide sociale"}${ico("ch","ch")}</a></div>`;
+const avisBig=()=>{const x={"fr": ["Votre avis compte", "Notez Ndar Santé en 10 secondes", "Noter", "Merci pour votre avis !", "Vous pouvez en donner un autre"], "en": ["Your opinion matters", "Rate Ndar Santé in 10 seconds", "Rate", "Thank you for your feedback!", "You can give another one"], "wo": ["Sa xalaat am na solo", "Joxe sa xalaat ci Ndar Santé", "Joxe", "Jërëjëf ci sa xalaat !", "Mën nga joxe beneen"], "ar": ["رأيك يهمّنا", "قيّم ندار صحة في 10 ثوانٍ", "قيّم", "شكراً على رأيك!", "يمكنك إعطاء رأي آخر"]};const [a,b,c,d,e]=x[S.lang]||x.fr;const ok=store.get("avis_ok",0);return `<button class="avbig" type="button" data-avis="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><span><b>${ok?d:a}</b><small>${ok?e:b}</small></span><em>${c}</em></button>`};
 const socBig=()=>{const x={fr:["Aide sociale","Démarches et annuaire social à Saint-Louis","Ouvrir"],wo:["Ndimbal (Aide sociale)","Démarches ak annuaire (français)","Ubbi"],en:["Social help","Procedures and directory (in French)","Open"],ar:["المساعدة الاجتماعية","الإجراءات والدليل (بالفرنسية)","افتح"]};const [a,b,c]=x[S.lang]||x.fr;return `<a class="socbig" href="social/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3.100 4.600 4.600 0 0 1 8 3.100c0 5.800-8 11-8 11z"/></svg><span><b>${a}</b><small>${b}</small></span><em>${c}</em></a>`};
 function moreView(){return `${socLink()}<div class="menu">${mi("list","list",t("list"))}${mi("fav","star",t("fav"))}${mi("cal","cal",t("cal"))}${mi("add","plus",t("add"))}</div>
 <div class="menu">${mi("settings","gear",t("settings"))}${mi("src","src",t("src"))}</div>
@@ -643,6 +649,6 @@ const draw=msg=>{const st=[1,2,3,4,5].map(i=>`<button type="button" data-n="${i}
     send(a).then(()=>{store.set("avis_ok",1);draw(t("av_ok"))}).catch(()=>{store.set("avis_q",a);store.set("avis_ok",1);draw(t("av_off"))})}};
 window.avisOpen=()=>{note=0;draw();box.hidden=false;box.querySelector("#avt").focus?.()};
 if(!store.get("avis_vu",0)&&!store.get("avis_ok",0))setTimeout(()=>{if(!store.get("avis_vu",0)&&document.getElementById("modal").innerHTML.trim()===""){store.set("avis_vu",1);window.avisOpen()}},45000);
-addEventListener("online",flush);flush()}
+addEventListener("online",flush);flush();document.addEventListener("click",e=>{if(e.target.closest("[data-avis]"))window.avisOpen()})}
 </script>
 </body></html>
