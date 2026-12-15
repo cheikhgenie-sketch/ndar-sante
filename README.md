@@ -23,9 +23,9 @@ Modifier uniquement `garde.js` :
 - les noms doivent être identiques à ceux de la liste dans `index.html` ;
 - mettre à jour la source et la date du relevé (`GARDE_SRC`, `GARDE_RELEVE`).
 
-Calendrier actuel : du 05/12/2026 au 23/01/2027.
+Calendrier actuel : du 05/12/2026 au 23/01/2027 (calendrier officiel du Syndicat des pharmaciens privés, secteur Saint-Louis, remis le 15/12/2026).
 
 ## Sources des données
-DIMO Santé, Ndarinfo, OpenStreetMap, Yelu, OpenAlfa. Données à vérifier par téléphone : appelez avant de vous déplacer.
+Syndicat des pharmaciens privés (secteur Saint-Louis) pour les gardes, DIMO Santé, Ndarinfo, OpenStreetMap, Yelu, OpenAlfa. Données à vérifier par téléphone : appelez avant de vous déplacer.
 
 Application conçue par Cheikh Ahmed Tidiane Ba — 70 503 34 31.

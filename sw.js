@@ -1,5 +1,5 @@
 // Ndar Santé : mode hors ligne
-const C="ndar-sante-v11",F=["./","index.html","social/","garde.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","img/pont.jpg","img/quais.jpg","img/nuit.jpg","img/ouverture.jpg"];
+const C="ndar-sante-v12",F=["./","index.html","social/","garde.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","img/pont.jpg","img/quais.jpg","img/nuit.jpg","img/ouverture.jpg"];
 const FONTS=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 // Délai maximal d'attente du réseau avant d'afficher la copie enregistrée (signal faible)
 const WAIT=3000;
